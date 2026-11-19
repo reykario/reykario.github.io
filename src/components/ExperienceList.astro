@@ -1,0 +1,16 @@
+---
+import { experience } from '../data/profile';
+interface Props { detailed?: boolean }
+const { detailed = false } = Astro.props;
+---
+<ul class="row-list">
+  {experience.map((job) => (
+    <li>
+      <div>
+        <div>{job.role} <span class="muted">· {job.company}</span></div>
+        {detailed && <div class="muted small">{job.summary}</div>}
+      </div>
+      <span class="date">{job.period}</span>
+    </li>
+  ))}
+</ul>

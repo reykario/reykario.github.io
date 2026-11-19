@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import ExperienceList from '../components/ExperienceList.astro';
+import { profile, skills } from '../data/profile';
+---
+<Base title="About" description={`About ${profile.name}, ${profile.title}.`}>
+  <h1>About</h1>
+  <div class="prose">
+    <p>{profile.bio}</p>
+    <p>Over the past nine years I've worked across backend services, web products, and infrastructure. Replace this paragraph with your story: how you got into software, what kinds of problems you like, and how you like to work with a team.</p>
+  </div>
+
+  <h2 class="label">// now</h2>
+  <p>{profile.now}</p>
+
+  <h2 class="label">// experience</h2>
+  <ExperienceList detailed />
+
+  <h2 class="label">// skills</h2>
+  <dl class="skills">
+    {Object.entries(skills).map(([group, items]) => (
+      <>
+        <dt>{group}</dt>
+        <dd class="chips">{items.map((s) => <span class="chip">{s}</span>)}</dd>
+      </>
+    ))}
+  </dl>
+
+  <h2 class="label">// contact</h2>
+  <p>The best way to reach me is <a href={profile.links.email}>email</a> or <a href={profile.links.linkedin}>LinkedIn</a>. My <a href={profile.links.resume}>resume</a> has the full details.</p>
+</Base>
+
+<style>
+  .skills { display: grid; grid-template-columns: 140px 1fr; gap: 10px 16px; margin: 0; }
+  dt { color: var(--text-2); font-size: 0.9rem; }
+  dd { margin: 0; }
+  @media (max-width: 480px) { .skills { grid-template-columns: 1fr; gap: 4px; } dd { margin-bottom: 10px; } }
+</style>

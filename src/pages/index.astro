@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import ExperienceList from '../components/ExperienceList.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import PostList from '../components/PostList.astro';
+import { profile, projects } from '../data/profile';
+import { getPosts } from '../lib/posts';
+
+const latest = (await getPosts()).slice(0, 3);
+const featured = projects.filter((p) => p.featured);
+---
+<Base>
+  <section class="hero">
+    <div class="avatar" aria-hidden="true">{profile.initials}</div>
+    <div>
+      <h1>Hi, I'm {profile.name.split(' ')[0]}.</h1>
+      <p class="muted tagline">{profile.tagline}</p>
+    </div>
+  </section>
+  <p class="bio">{profile.bio}</p>
+  <p class="social small">
+    <a href={profile.links.github}>GitHub</a>
+    <a href={profile.links.linkedin}>LinkedIn</a>
+    <a href={profile.links.email}>Email</a>
+    <a href={profile.links.resume}>Resume</a>
+  </p>
+
+  <h2 class="label">// experience</h2>
+  <ExperienceList />
+
+  <h2 class="label">// selected projects</h2>
+  <div class="grid">
+    {featured.map((p) => <ProjectCard {...p} />)}
+  </div>
+  <p class="small"><a href="/projects">All projects →</a></p>
+
+  <h2 class="label">// latest writing</h2>
+  <PostList posts={latest} />
+  <p class="small"><a href="/blog">All posts →</a></p>
+</Base>
+
+<style>
+  .hero { display: flex; align-items: center; gap: 18px; margin-top: 1rem; }
+  .avatar {
+    flex: none; width: 64px; height: 64px; border-radius: 50%;
+    display: grid; place-items: center; font-weight: 600;
+    background: var(--chip-bg); color: var(--accent); font-size: 1.1rem;
+  }
+  h1 { margin: 0; }
+  .tagline { margin: 0; }
+  .bio { color: var(--text-2); margin: 1.25rem 0 0.75rem; }
+  .social { display: flex; flex-wrap: wrap; gap: 16px; margin: 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+</style>

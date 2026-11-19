@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostList from '../../components/PostList.astro';
+import { getPosts, tagSlug } from '../../lib/posts';
+
+const posts = await getPosts();
+const byYear = Map.groupBy(posts, (p) => p.data.date.getUTCFullYear());
+const tags = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
+---
+<Base title="Blog" description="Notes on software engineering, systems, and lessons learned.">
+  <h1>Blog</h1>
+  <p class="muted">Notes on software engineering, systems, and lessons learned. <a href="/rss.xml">RSS</a></p>
+  {tags.length > 0 && (
+    <div class="chips tags">{tags.map((t) => <a class="chip" href={`/tags/${tagSlug(t)}/`}>#{t}</a>)}</div>
+  )}
+  {[...byYear].map(([year, list]) => (
+    <section>
+      <h2 class="label">// {year}</h2>
+      <PostList posts={list} />
+    </section>
+  ))}
+</Base>
+
+<style>
+  .tags { margin-top: 1rem; }
+  .chip:hover { text-decoration: none; color: var(--accent); }
+</style>
