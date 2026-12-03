@@ -1,0 +1,60 @@
+---
+import CategoryIcon from './CategoryIcon.astro';
+import { categories } from '../lib/categories';
+import { cardNumber, formatDate, getPosts, readingMinutes, type Post } from '../lib/posts';
+
+interface Props { post: Post }
+const { post } = Astro.props;
+const { title, description, date, category, tags, draft } = post.data;
+const no = cardNumber(post, await getPosts());
+const typeLine = tags[0] ? `${categories[category].label} — ${tags[0]}` : categories[category].label;
+---
+<article class="post-card" data-category={category} style={`--cat: var(--cat-${category})`}>
+  <div class="head">
+    <h3><a href={`/blog/${post.id}/`}>{title}</a></h3>
+    <span class="cost" title={`${readingMinutes(post.body)} minute read`}>{readingMinutes(post.body)}<small>min</small></span>
+  </div>
+  <div class="art"><CategoryIcon category={category} /></div>
+  <p class="type">{typeLine}{draft && <span class="draft">draft</span>}</p>
+  <p class="flavor">{description}</p>
+  <div class="foot">
+    <time datetime={date.toISOString()}>{formatDate(date, 'long')}</time>
+    <span>{no}</span>
+  </div>
+</article>
+
+<style>
+  .post-card {
+    position: relative; display: flex; flex-direction: column; gap: 10px; padding: 12px;
+    background: var(--card); border: 2px solid var(--ink); border-radius: 18px;
+    box-shadow: 5px 5px 0 var(--shadow); transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .post-card:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--shadow); }
+  .post-card:focus-within { outline: 3px solid var(--highlight); outline-offset: 3px; }
+  .head { display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 56px; padding: 2px 4px 0; }
+  h3 { margin: 0; font-size: 1.2rem; line-height: 1.15; }
+  /* Whole card is clickable via the title link */
+  h3 a::after { content: ''; position: absolute; inset: 0; border-radius: 16px; }
+  h3 a:focus-visible { outline: none; }
+  .cost {
+    flex: 0 0 46px; height: 46px; border-radius: 50%; background: var(--cat); color: #fff;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font: 700 1rem/1 var(--font-mono);
+  }
+  .cost small { font-size: 0.55rem; font-weight: 400; text-transform: uppercase; }
+  .art {
+    height: 140px; border-radius: 12px; color: #fff; display: flex; align-items: center; justify-content: center;
+    background-color: var(--cat);
+    background-image: repeating-linear-gradient(45deg, rgb(255 255 255 / 0.09) 0 10px, transparent 10px 20px);
+  }
+  .type {
+    margin: 0; padding: 6px 4px; border-block: 1px solid var(--line);
+    font: 0.72rem var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .draft { margin-left: 8px; padding: 1px 6px; border: 1px solid var(--ink); border-radius: 6px; }
+  .flavor { margin: 0; padding: 0 4px; flex-grow: 1; font-style: italic; font-size: 1rem; line-height: 1.5; color: var(--muted); }
+  .foot { display: flex; justify-content: space-between; padding: 0 4px 2px; font: 0.72rem var(--font-mono); color: var(--muted); }
+  @media (prefers-reduced-motion: reduce) {
+    .post-card, .post-card:hover { transition: none; transform: none; }
+  }
+</style>

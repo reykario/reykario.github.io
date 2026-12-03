@@ -8,9 +8,19 @@ export async function getPosts(): Promise<Post[]> {
   return posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 }
 
-export function readingTime(body = ''): string {
+export function readingMinutes(body = ''): number {
   const words = body.trim().split(/\s+/).filter(Boolean).length;
-  return `${Math.max(1, Math.round(words / 220))} min read`;
+  return Math.max(1, Math.round(words / 220));
+}
+
+export function readingTime(body = ''): string {
+  return `${readingMinutes(body)} min read`;
+}
+
+/** Collector-style number: the oldest post is No. 01. `posts` must be newest first. */
+export function cardNumber(post: Post, posts: Post[]): string {
+  const n = posts.length - posts.findIndex((p) => p.id === post.id);
+  return `No. ${String(n).padStart(2, '0')}`;
 }
 
 export function formatDate(date: Date, style: 'short' | 'long' = 'short'): string {

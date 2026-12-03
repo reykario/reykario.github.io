@@ -4,6 +4,7 @@ import ExperienceList from '../components/ExperienceList.astro';
 import { profile, skills } from '../data/profile';
 ---
 <Base title="About" description={`About ${profile.name}, ${profile.title}.`}>
+  <div class="narrow">
   <h1>About</h1>
   <div class="prose">
     <p>{profile.bio}</p>
@@ -28,11 +29,12 @@ import { profile, skills } from '../data/profile';
 
   <h2 class="label">// contact</h2>
   <p>The best way to reach me is <a href={profile.links.email}>email</a> or <a href={profile.links.linkedin}>LinkedIn</a>. My <a href={profile.links.resume}>resume</a> has the full details.</p>
+  </div>
 </Base>
 
 <style>
   .skills { display: grid; grid-template-columns: 140px 1fr; gap: 10px 16px; margin: 0; }
-  dt { color: var(--text-2); font-size: 0.9rem; }
+  dt { color: var(--muted); font: 0.8rem var(--font-mono); }
   dd { margin: 0; }
   @media (max-width: 480px) { .skills { grid-template-columns: 1fr; gap: 4px; } dd { margin-bottom: 10px; } }
 </style>

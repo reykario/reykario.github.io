@@ -15,8 +15,15 @@ export async function getStaticPaths() {
 const { tag, posts } = Astro.props;
 ---
 <Base title={`#${tag}`} description={`Posts tagged ${tag}.`}>
-  <p class="small"><a href="/blog">← All posts</a></p>
+  <a href="/blog" class="back">← The collection</a>
+  <p class="eyebrow">Tag · {posts.length} card{posts.length === 1 ? '' : 's'}</p>
   <h1>#{tag}</h1>
-  <p class="muted">{posts.length} post{posts.length === 1 ? '' : 's'}</p>
-  <PostList posts={posts} />
+  <div class="grid-wrap">
+    <PostList posts={posts} />
+  </div>
 </Base>
+
+<style>
+  .back { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: 1rem; font: 0.8rem var(--font-mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+  .grid-wrap { margin-top: 2rem; }
+</style>

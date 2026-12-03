@@ -14,8 +14,10 @@ const { name, description, tech, url } = Astro.props;
 </article>
 
 <style>
-  .card { border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; background: var(--surface); }
-  h3 { font-size: 1rem; margin: 0 0 4px; }
-  h3 a { color: var(--text); }
-  p { margin: 0 0 10px; }
+  .card {
+    border: 2px solid var(--ink); border-radius: 18px; padding: 18px;
+    background: var(--card); box-shadow: 5px 5px 0 var(--shadow);
+  }
+  h3 { font-size: 1.25rem; margin: 0 0 6px; }
+  p { margin: 0 0 12px; font-size: 1rem; }
 </style>

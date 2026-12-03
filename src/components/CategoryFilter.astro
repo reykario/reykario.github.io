@@ -1,0 +1,47 @@
+---
+import { categories, categoryKeys, type Category } from '../lib/categories';
+interface Props { available: Category[] }
+const { available } = Astro.props;
+const shown = categoryKeys.filter((c) => available.includes(c));
+---
+<div class="category-filter" role="group" aria-label="Filter by type">
+  <button type="button" data-filter="all" aria-pressed="true">All</button>
+  {shown.map((c) => (
+    <button type="button" data-filter={c} aria-pressed="false">
+      <span class="dot" style={`background: var(--cat-${c})`} aria-hidden="true"></span>{categories[c].label}
+    </button>
+  ))}
+</div>
+
+<script>
+  // Hides cards (and empty groups) that don't match the chosen type. Without JS every card stays visible.
+  for (const filter of document.querySelectorAll<HTMLElement>('.category-filter')) {
+    filter.addEventListener('click', (event) => {
+      const button = (event.target as HTMLElement).closest<HTMLButtonElement>('button[data-filter]');
+      if (!button) return;
+      const value = button.dataset.filter;
+      for (const b of filter.querySelectorAll('button')) b.setAttribute('aria-pressed', String(b === button));
+      for (const card of document.querySelectorAll<HTMLElement>('[data-filter-section] [data-category]')) {
+        card.hidden = value !== 'all' && card.dataset.category !== value;
+      }
+      for (const group of document.querySelectorAll<HTMLElement>('[data-filter-section]')) {
+        group.hidden = !group.querySelector('[data-category]:not([hidden])');
+      }
+    });
+  }
+</script>
+
+<style>
+  .category-filter { display: flex; flex-wrap: wrap; gap: 8px; }
+  button {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px;
+    border: 2px solid var(--ink); border-radius: 12px; background: var(--card); color: var(--ink);
+    font: 700 0.75rem var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer;
+  }
+  button[aria-pressed='true'] { background: var(--ink); color: var(--bg); }
+  .dot { width: 12px; height: 12px; border-radius: 50%; border: 1px solid var(--ink); }
+  @media (max-width: 640px) {
+    .category-filter { flex-wrap: nowrap; overflow-x: auto; margin: 0 calc(var(--gutter) * -1); padding: 4px var(--gutter) 10px; }
+    button { flex: 0 0 auto; }
+  }
+</style>

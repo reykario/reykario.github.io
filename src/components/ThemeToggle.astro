@@ -21,10 +21,10 @@
 <style>
   button {
     display: inline-flex; align-items: center; justify-content: center;
-    width: 32px; height: 32px; padding: 0; border: 1px solid var(--border);
-    border-radius: 8px; background: transparent; color: var(--text-2); cursor: pointer;
+    width: 44px; height: 44px; padding: 0; border: 2px solid var(--ink);
+    border-radius: 12px; background: var(--card); color: var(--ink); cursor: pointer;
   }
-  button:hover { color: var(--text); border-color: var(--text-3); }
+  button:hover { box-shadow: 3px 3px 0 var(--shadow); }
   .moon { display: none; }
   :global(:root[data-theme='dark']) .sun { display: none; }
   :global(:root[data-theme='dark']) .moon { display: block; }
