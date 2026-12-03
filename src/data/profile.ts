@@ -13,6 +13,12 @@ export const profile = {
     resume: '/resume.pdf',
   },
   now: 'Leading platform work at Company C and writing about the lessons along the way.',
+  // Shown as "In my hand right now" on the home page. Replace with what's true for you.
+  nowItems: [
+    { label: 'Building', value: 'Platform tooling at work' },
+    { label: 'Listening', value: 'Bach, Goldberg Variations' },
+    { label: 'Playing', value: 'Tuning a new card-game deck' },
+  ],
 };
 
 export const experience = [

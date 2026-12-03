@@ -2,6 +2,7 @@
 title: Hello, world
 description: Why I started this blog after nine years of writing software.
 date: 2026-11-19
+category: life
 tags: [meta, career]
 ---
 

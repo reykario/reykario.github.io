@@ -2,6 +2,7 @@
 title: How I design idempotent APIs
 description: A placeholder post showing how tags, code, and drafts work. Delete or replace it.
 date: 2026-10-12
+category: tech
 tags: [backend, api]
 draft: true
 ---

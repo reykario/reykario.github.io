@@ -13,8 +13,8 @@ export async function getStaticPaths() {
 }
 
 const { post, prev, next } = Astro.props;
-const { Content } = await render(post);
+const { Content, headings } = await render(post);
 ---
-<Post post={post} prev={prev} next={next}>
+<Post post={post} headings={headings} prev={prev} next={next}>
   <Content />
 </Post>
